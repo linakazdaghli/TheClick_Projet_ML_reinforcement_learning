@@ -44,7 +44,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Ouvrir http://localhost:8000. Un double-clic sur `interface.html` ne permet pas d’entraîner la voiture.
+Ouvrir http://localhost:8000.
 
 ## Utiliser l’interface
 
