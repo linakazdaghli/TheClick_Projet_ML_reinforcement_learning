@@ -2,15 +2,25 @@
 
 Une voiture au moteur trop faible doit apprendre à reculer pour prendre de l’élan et atteindre le drapeau. Ce projet reproduit l’article de Chavali, Kandavalli, Sugash et Amudha (2022), propose des améliorations, puis permet d’essayer l’agent dans une interface web.
 
-## Contenu
+## Structure du dépôt
+
+```
+├── README.md
+├── requirements.txt
+├── Interface/
+│   ├── lancer.py
+│   └── MountainCar_QLearning_v7.ipynb
+└── Docs/
+    ├── Rapport_MountainCar.pdf
+    └── presentation.pptx
+```
 
 | Fichier | Rôle |
 |---|---|
-| `MountainCar_avec_interface.ipynb` | Notebook complet avec l’interface intégrée (pour Google Colab) |
-| `MountainCar_QLearning_v7.ipynb` | Notebook d’origine |
-| `interface.html` | Page web de l’interface (version connectée à Python) |
-| `app.py` | Serveur pour lancer l’interface sur son ordinateur |
-| `requirements.txt` | Bibliothèques nécessaires à `app.py` |
+| `Interface/MountainCar_QLearning_v7.ipynb` | Notebook complet : reproduction, améliorations et page de l’interface |
+| `Interface/lancer.py` | Lance l’interface sur son ordinateur à partir du notebook |
+| `requirements.txt` | Bibliothèques nécessaires à `lancer.py` |
+| `Docs/` | Rapport et présentation |
 
 ## Le problème
 
@@ -22,29 +32,23 @@ Une voiture au moteur trop faible doit apprendre à reculer pour prendre de l’
 | Fin d’un essai | Drapeau atteint (position ≥ 0,5) ou 200 pas |
 | Seuil de réussite | Score moyen de −110 ou mieux |
 
-## Démarrage avec Google Colab
+## Lancer l’interface sur son ordinateur
 
-1. Sur [Google Colab](https://colab.research.google.com), choisir **Fichier → Importer le notebook** et ouvrir `MountainCar_avec_interface.ipynb`.
-2. Exécuter la première cellule, qui installe les bibliothèques.
-3. Exécuter la cellule des imports, puis celle des constantes.
-4. Exécuter les cellules qui définissent `step`, `discretiser`, `decroissance`, `choisir_action`, `entrainer_table` et `evaluer_table`.
-5. Exécuter la cellule qui contient uniquement `CONFIGS`.
-6. Exécuter les deux dernières cellules, puis cliquer sur le lien affiché.
-
-Garder l’onglet Colab ouvert pendant l’utilisation de l’interface.
-
-**Refaire toute l’étude :** utiliser **Exécution → Tout exécuter**. L’exécution peut être longue.
-
-## Démarrage sur son ordinateur
-
-Placer `app.py`, `interface.html`, `requirements.txt` et `MountainCar_QLearning_v7.ipynb` dans le même dossier, puis taper :
+Depuis la racine du dépôt, taper :
 
 ```bash
-pip install -r requirements.txt
-python app.py
+python -m pip install -r requirements.txt
+cd Interface
+python lancer.py
 ```
 
-Ouvrir http://localhost:8000.
+Ouvrir http://localhost:8001. Garder le terminal ouvert, puis faire `Ctrl+C` pour arrêter.
+
+Le fichier du notebook doit rester à côté de `lancer.py`, avec un nom commençant par `MountainCar`.
+
+## Refaire toute l’étude
+
+Importer le notebook dans [Google Colab](https://colab.research.google.com), puis utiliser **Exécution → Tout exécuter**. L’exécution peut être longue.
 
 ## Utiliser l’interface
 
@@ -102,10 +106,10 @@ Moyennes sur 10 entraînements de 500 000 essais (plus le score est proche de 0,
 
 | Problème | Solution |
 |---|---|
-| `No module named 'optuna'` | Exécuter la cellule d’installation |
-| `name ... is not defined` | Exécuter la cellule qui définit ce nom |
-| « Entraînement impossible » | Vérifier que le serveur est lancé et que les cellules nécessaires ont été exécutées |
-| Le lien ne répond plus après une nouvelle session | Réexécuter les cellules depuis le début |
+| `No module named 'numpy'`, `'numba'` ou `'joblib'` | Relancer la commande d’installation |
+| `Notebook introuvable` | Placer le notebook dans `Interface/` |
+| La page `localhost:8001` ne s’ouvre pas | Vérifier que `python lancer.py` tourne toujours |
+| « Entraînement impossible » | Lire l’erreur dans le terminal, puis relancer `lancer.py` |
 
 ## Référence
 
